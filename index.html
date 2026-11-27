@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Etapas de Vendas Online – Óticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PERSONALIZE AQUI: edite os dados da loja no bloco CONFIG
+   (no fim do arquivo, dentro do <script>)
+   ========================================================= */
+:root{
+  --navy:#0B1B3A; --navy2:#12264F; --navy3:#1A3366;
+  --gold:#D4A84B; --gold2:#F0CF7E; --white:#FFFFFF; --muted:#AFC0DE;
+  --ok:#3DDC97; --bad:#FF6B6B; --wa:#1F5C4A; --wa-in:#24345A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#050d1f;overflow:hidden;font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--white)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:64px 80px;background:radial-gradient(1200px 700px at 85% -10%,#1d3a75 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;overflow:hidden;border-radius:4px}
+.slide.active{opacity:1;visibility:visible}
+.slide::after{content:"";position:absolute;right:-120px;bottom:-120px;width:360px;height:360px;border:2px solid rgba(212,168,75,.15);border-radius:50%}
+.slide::before{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border:2px solid rgba(212,168,75,.10);border-radius:50%}
+
+/* animações de entrada */
+.a{opacity:0}
+.slide.active .a{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 130ms + 150ms)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.slide.active .pop{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i,0) * 130ms + 150ms)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.active .a,.slide.active .pop{animation:none;opacity:1}}
+
+/* tipografia */
+.kicker{font-size:15px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:68px;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:44px;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h3{font-size:22px;font-weight:700;color:var(--gold2)}
+p,li{font-size:21px;line-height:1.45;color:#E6ECF7}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.var{color:var(--gold2);font-weight:700}
+
+/* topo de cada slide */
+.tag{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px}
+.num{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);font-weight:900;font-size:28px;display:grid;place-items:center;box-shadow:0 8px 24px rgba(212,168,75,.35)}
+
+/* layout */
+.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start;margin-top:22px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:22px 24px;backdrop-filter:blur(4px)}
+.goal{border-left:5px solid var(--gold);background:rgba(212,168,75,.08);border-radius:12px;padding:18px 22px;font-size:23px;font-weight:600;line-height:1.4}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:19px}
+.list li .ic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:15px;font-weight:900;margin-top:1px}
+.ok .ic{background:rgba(61,220,151,.15);color:var(--ok)}
+.no .ic{background:rgba(255,107,107,.15);color:var(--bad)}
+.q .ic{background:rgba(212,168,75,.18);color:var(--gold)}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy);font-weight:800;border-radius:999px;padding:10px 20px;font-size:18px}
+.next{margin-top:18px;font-size:18px;line-height:1.45;color:var(--muted)}
+.next b{color:var(--ok)}
+
+/* WhatsApp */
+.phone{background:#0E1A33;border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:14px}
+.phone .bar span{font-size:15px;font-weight:700}
+.phone .bar small{display:block;font-size:12px;color:var(--ok);font-weight:500}
+.chat{display:flex;flex-direction:column;gap:9px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:16.5px;line-height:1.4;position:relative}
+.msg.out{align-self:flex-end;background:var(--wa);border-bottom-right-radius:4px}
+.msg.in{align-self:flex-start;background:var(--wa-in);border-bottom-left-radius:4px}
+.msg .t{display:block;text-align:right;font-size:11px;color:rgba(255,255,255,.55);margin-top:3px}
+.store{margin-top:16px;font-size:17px;line-height:1.45;color:#DCE4F3;background:rgba(255,255,255,.04);border:1px dashed rgba(212,168,75,.45);border-radius:14px;padding:14px 18px}
+.store b{color:var(--gold)}
+
+/* capa */
+.cover{display:flex;flex-direction:column;justify-content:center;height:100%;gap:22px}
+.cover h1{font-size:92px}
+.cover .line{width:140px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.brand{position:absolute;left:80px;bottom:56px;font-weight:800;letter-spacing:.2em;font-size:14px;color:var(--muted)}
+.brand b{color:var(--gold)}
+
+/* jornada */
+.journey{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:110px;position:relative}
+.journey::before{content:"";position:absolute;left:4%;right:4%;top:38px;height:3px;background:linear-gradient(90deg,var(--gold),rgba(212,168,75,.2))}
+.step{text-align:center;position:relative}
+.step .dot{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:var(--navy2);border:3px solid var(--gold);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--gold);box-shadow:0 0 0 8px rgba(212,168,75,.08)}
+.step b{display:block;font-size:17px;line-height:1.25}
+.step small{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* fórmula objeções */
+.formula{display:flex;gap:14px;margin-top:30px;align-items:stretch}
+.formula .f{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(212,168,75,.35);border-radius:16px;padding:20px;text-align:center}
+.formula .f .e{font-size:34px}
+.formula .f b{display:block;font-size:20px;margin:8px 0 6px;color:var(--gold2)}
+.formula .f span{font-size:15px;color:var(--muted);line-height:1.35;display:block}
+.formula .arrow{align-self:center;font-size:28px;color:var(--gold)}
+
+/* cartões de objeção */
+.objs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.flip{perspective:1000px;height:200px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column}
+.flip .fa{background:linear-gradient(150deg,var(--navy3),var(--navy2));border:1px solid rgba(212,168,75,.4);justify-content:center;align-items:center;text-align:center}
+.flip .fa .qq{font-size:22px;font-weight:800;line-height:1.25}
+.flip .fa small{margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.flip .fb{background:linear-gradient(150deg,#F7E7BF,var(--gold));color:var(--navy);transform:rotateY(180deg);font-size:14.5px;line-height:1.38;font-weight:600;justify-content:center}
+.flip .fb em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.hint{font-size:15px;color:var(--muted);margin-top:14px}
+
+/* follow-up */
+.fu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.fu .card h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.fu .card h3 .pill{background:var(--gold);color:var(--navy);border-radius:999px;padding:4px 12px;font-size:15px}
+.fu .msg{max-width:100%;font-size:15.5px}
+
+/* checklist */
+.check{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.check .card{padding:16px 18px}
+.check h4{font-size:15px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.check label{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.35;color:#E6ECF7;margin-bottom:8px;cursor:pointer}
+.check input{appearance:none;flex:none;width:18px;height:18px;border-radius:5px;border:2px solid var(--gold);margin-top:1px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.check input:checked{background:var(--gold)}
+.check input:checked::after{content:"✓";color:var(--navy);font-size:12px;font-weight:900}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.score{margin-top:14px;font-size:18px;color:var(--muted)}
+.score b{color:var(--gold2);font-size:22px}
+
+/* encerramento */
+.big{font-size:56px;font-weight:900;line-height:1.1;max-width:1000px}
+.rules{display:flex;gap:18px;margin-top:34px}
+.rules .card{flex:1;text-align:center}
+.rules .card .e{font-size:40px;margin-bottom:8px}
+.rules .card b{display:block;font-size:20px;color:var(--gold2);margin-bottom:6px}
+.rules .card span{font-size:16px;color:var(--muted);line-height:1.4}
+
+/* UI de navegação */
+#progress{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .45s ease;z-index:10}
+#hud{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:8px;z-index:11;opacity:.25;transition:opacity .3s}
+#hud:hover{opacity:1}
+#hud button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:10px;width:40px;height:36px;font-size:16px;cursor:pointer;font-family:inherit}
+#hud button:hover{background:var(--gold);color:var(--navy)}
+#counter{font-size:13px;color:var(--muted);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+#help{position:fixed;left:18px;bottom:16px;font-size:12px;color:rgba(255,255,255,.35);z-index:11}
+body.fs #help,body.fs #hud{opacity:0}
+body.fs #hud:hover{opacity:1}
+
+/* selo do Método DCE (capa e encerramento) */
+.dce{display:inline-flex;align-items:center;gap:18px;align-self:flex-start;padding:12px 24px 12px 20px;border:1px solid rgba(212,168,75,.45);border-radius:999px;background:linear-gradient(90deg,rgba(212,168,75,.12),rgba(212,168,75,.03))}
+.dce .dce-tag{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--muted);white-space:nowrap}
+.dce .dce-tag b{color:var(--gold);font-size:22px;letter-spacing:.16em;margin-left:8px;font-weight:900;vertical-align:-2px}
+.dce .dce-sep{width:1px;height:28px;background:rgba(212,168,75,.45)}
+.dce .dce-i{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
+.dce .dce-i i{font-style:normal;width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:15px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<!-- 1. CAPA -->
+<section class="slide">
+  <div class="cover">
+    <div class="kicker a">Treinamento comercial · {{loja}}</div>
+    <h1 class="a">7 Etapas de<br><span class="gold">Vendas Online</span></h1>
+    <div class="line a"></div>
+    <p class="a" style="font-size:26px;max-width:780px">Óticas: do primeiro “oi” no WhatsApp até o cliente voltar no próximo exame.</p>
+    <div class="dce a" style="margin-top:6px"><span class="dce-tag">Método<b>DCE</b></span><span class="dce-sep"></span><span class="dce-i"><i>D</i>Demanda</span><span class="dce-i"><i>C</i>Conversão</span><span class="dce-i"><i>E</i>Expansão</span></div>
+  </div>
+  <div class="brand">LTV <b>COMPANY</b></div>
+</section>
+
+<!-- 2. POR QUE -->
+<section class="slide">
+  <div class="kicker a">Por que isso importa</div>
+  <h2 class="a" style="margin-top:14px;max-width:1000px">O cliente não compra óculos.<br><span class="gold">Compra enxergar bem e se sentir bonito.</span></h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:44px">
+    <div class="card a"><div style="font-size:42px">📱</div><h3 style="margin:10px 0 8px">O cliente chega</h3><p style="font-size:18px">Viu o anúncio no Instagram ou Facebook e clicou para conversar no WhatsApp.</p></div>
+    <div class="card a"><div style="font-size:42px">💬</div><h3 style="margin:10px 0 8px">A conversa decide</h3><p style="font-size:18px">Cada conversa do anúncio já foi paga. A resposta da equipe define se ele vem à ótica ou some.</p></div>
+    <div class="card a"><div style="font-size:42px">👓</div><h3 style="margin:10px 0 8px">Venda consultiva</h3><p style="font-size:18px">Quem indica a lente certa para a rotina vende mais e com menos desconto.</p></div>
+  </div>
+</section>
+
+<!-- 3. JORNADA -->
+<section class="slide">
+  <div class="kicker a">O caminho da venda</div>
+  <h2 class="a" style="margin-top:14px">As 7 etapas na ótica</h2>
+  <div class="journey">
+    <div class="step pop"><div class="dot">1</div><b>Abordagem</b><small>Responder rápido e perguntar da receita</small></div>
+    <div class="step pop"><div class="dot">2</div><b>Descoberta da necessidade</b><small>Telas, idade, rotina e estilo</small></div>
+    <div class="step pop"><div class="dot">3</div><b>Apresentação</b><small>A lente certa para o uso</small></div>
+    <div class="step pop"><div class="dot">4</div><b>Exame / prova</b><small>Trazer o cliente à ótica</small></div>
+    <div class="step pop"><div class="dot">5</div><b>Objeções</b><small>Responder com valor</small></div>
+    <div class="step pop"><div class="dot">6</div><b>Fechamento</b><small>Pedir a venda e tirar medidas</small></div>
+    <div class="step pop"><div class="dot">7</div><b>Pós-venda</b><small>Ajuste, indicação e exame anual</small></div>
+  </div>
+</section>
+
+<!-- ETAPA 1 A -->
+<section class="slide">
+  <div class="tag a"><div class="num">1</div><div class="kicker">Abordagem</div></div>
+  <div class="cols">
+    <div>
+      <h2 class="a">Responder rápido e<br>perguntar da receita</h2>
+      <div class="goal a" style="margin-top:22px">Criar conexão e descobrir se o cliente <b class="gold">já tem receita</b> ou precisa de exame, sem mandar só o preço.</div>
+      <div class="a" style="margin-top:24px"><span class="badge">⏱ Responda em até 5 minutos</span></div>
+    </div>
+    <div class="phone a">
+      <div class="bar"><div class="avatar">C</div><div><span>Carla (anúncio)</span><small>online</small></div></div>
+      <div class="chat">
+        <div class="msg in a">Oi, quanto fica o óculos completo?<span class="t">14:02</span></div>
+        <div class="msg out a">Oi, Carla! Tudo bem? Aqui é a {{vendedor}}, da {{loja}} 😊<span class="t">14:03</span></div>
+        <div class="msg out a">O {{oferta}} sai a partir de {{preco}}. O valor final depende do grau e do tipo de lente.<span class="t">14:03</span></div>
+        <div class="msg out a"><b>Você já tem receita?</b> Se me mandar uma foto, te passo o valor certinho.<span class="t">14:03</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 1 B -->
+<section class="slide">
+  <div class="tag a"><div class="num">1</div><div class="kicker">Abordagem · na prática</div></div>
+  <div class="cols">
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Perguntas-chave</h3>
+      <ul class="list">
+        <li class="q a"><span class="ic">?</span>Qual é o seu nome?</li>
+        <li class="q a"><span class="ic">?</span>Os óculos são pra você ou pra outra pessoa?</li>
+        <li class="q a"><span class="ic">?</span>Já tem receita? De quando ela é?</li>
+      </ul>
+      <div class="store a"><b>Na loja:</b> “Seja bem-vindo(a) à {{loja}}! Fique à vontade para experimentar as armações. Você já usa óculos ou seria o primeiro?”</div>
+    </div>
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Erros que perdem a venda</h3>
+      <ul class="list">
+        <li class="no a"><span class="ic">✕</span>Demorar mais de 15 minutos para responder</li>
+        <li class="no a"><span class="ic">✕</span>Mandar só tabela de preços ou catálogo</li>
+        <li class="no a"><span class="ic">✕</span>Passar valor fechado sem saber grau e lente</li>
+        <li class="no a"><span class="ic">✕</span>Mensagem genérica, sem nome e sem pergunta</li>
+      </ul>
+      <div class="next a">➜ Avance quando: <b>souber se tem receita ou precisa de exame</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 2 A -->
+<section class="slide">
+  <div class="tag a"><div class="num">2</div><div class="kicker">Descoberta da necessidade</div></div>
+  <div class="cols">
+    <div>
+      <h2 class="a">Entender a rotina<br><span class="gold">antes da armação</span></h2>
+      <div class="goal a" style="margin-top:22px">Descobrir como o cliente usa a visão no dia a dia para indicar a lente certa, <b class="gold">não só a mais barata</b>.</div>
+      <p class="a" style="margin-top:22px;font-size:19px">Uma ou duas perguntas por mensagem. E peça a foto do rosto: você já separa armações que combinam.</p>
+    </div>
+    <div class="phone a">
+      <div class="bar"><div class="avatar">C</div><div><span>Carla (anúncio)</span><small>online</small></div></div>
+      <div class="chat">
+        <div class="msg out a">Você passa muito tempo no computador ou no celular? Sente a vista cansada no fim do dia?<span class="t">14:05</span></div>
+        <div class="msg in a">Trabalho o dia todo no computador, chego em casa com a vista ardendo<span class="t">14:06</span></div>
+        <div class="msg out a">Entendi. E pra ler de perto, tem afastado o celular pra enxergar melhor?<span class="t">14:06</span></div>
+        <div class="msg out a">Me manda uma foto sua de frente que eu separo armações que combinam com seu rosto 😉<span class="t">14:07</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 2 B -->
+<section class="slide">
+  <div class="tag a"><div class="num">2</div><div class="kicker">Descoberta da necessidade · na prática</div></div>
+  <div class="cols">
+    <div class="card a">
+      <h3 style="margin-bottom:14px">O que você precisa descobrir</h3>
+      <ul class="list">
+        <li class="q a"><span class="ic">?</span>A receita é de quando? Receita antiga pode não refletir o grau atual</li>
+        <li class="q a"><span class="ic">?</span>Quanto tempo por dia passa em telas?</li>
+        <li class="q a"><span class="ic">?</span>Tem dificuldade para ler de perto? (comum a partir dos 40)</li>
+        <li class="q a"><span class="ic">?</span>Dirige à noite? Pratica esporte?</li>
+        <li class="q a"><span class="ic">?</span>O que gosta e o que não gosta nos óculos atuais?</li>
+      </ul>
+    </div>
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Erros que perdem a venda</h3>
+      <ul class="list">
+        <li class="no a"><span class="ic">✕</span>Ir direto para as armações sem entender o uso</li>
+        <li class="no a"><span class="ic">✕</span>Perguntar o orçamento antes da necessidade</li>
+        <li class="no a"><span class="ic">✕</span>Não pedir foto da receita e do rosto</li>
+      </ul>
+      <div class="store a"><b>Na loja:</b> “Antes de escolher a armação, deixa eu entender sua rotina. Você trabalha com tela? Dirige? O que te incomoda no seu óculos atual?”</div>
+      <div class="next a">➜ Avance quando: <b>souber o grau, o uso principal, a idade e o estilo</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 3 A -->
+<section class="slide">
+  <div class="tag a"><div class="num">3</div><div class="kicker">Apresentação da solução</div></div>
+  <div class="cols">
+    <div>
+      <h2 class="a">Nome técnico não vende.<br><span class="gold">Benefício vende.</span></h2>
+      <div class="goal a" style="margin-top:22px">Indicar a <b class="gold">lente certa para a rotina</b> e no máximo 3 armações, cada item explicado pelo benefício.</div>
+      <div class="cols a" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:22px">
+        <div class="card" style="padding:14px 16px"><p style="font-size:15px" class="muted">❌ Fala técnica</p><p style="font-size:17px;margin-top:6px">“Lente índice 1.67 com tratamento AR.”</p></div>
+        <div class="card" style="padding:14px 16px;border-color:rgba(212,168,75,.5)"><p style="font-size:15px" class="gold">✔ Fala que vende</p><p style="font-size:17px;margin-top:6px">“Lente mais fina e sem reflexo: quem fala com você vê seus olhos.”</p></div>
+      </div>
+    </div>
+    <div class="phone a">
+      <div class="bar"><div class="avatar">C</div><div><span>Carla (anúncio)</span><small>online</small></div></div>
+      <div class="chat">
+        <div class="msg out a">Carla, pelo que você me contou (o dia todo no computador e a vista cansada à noite), eu indicaria:<span class="t">14:10</span></div>
+        <div class="msg out a">👓 <b>Lente com antirreflexo e {{filtro}}</b>: reduz os reflexos da tela e das luzes, mais conforto no fim do dia.<span class="t">14:10</span></div>
+        <div class="msg out a">Separei 3 armações que combinam com o formato do seu rosto 👇<span class="t">14:11</span></div>
+        <div class="msg out a"><b>Qual delas mais combinou com você?</b><span class="t">14:11</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 3 B -->
+<section class="slide">
+  <div class="tag a"><div class="num">3</div><div class="kicker">Apresentação · na prática</div></div>
+  <div class="cols">
+    <div class="card a">
+      <h3 style="margin-bottom:14px">A lente certa para cada rotina</h3>
+      <ul class="list">
+        <li class="ok a"><span class="ic">💻</span><span><b>Muita tela:</b> antirreflexo + {{filtro}}</span></li>
+        <li class="ok a"><span class="ic">📖</span><span><b>Dificuldade de perto e de longe:</b> multifocal, sem tirar e colocar óculos</span></li>
+        <li class="ok a"><span class="ic">🚗</span><span><b>Dirige à noite:</b> antirreflexo, menos ofuscamento dos faróis</span></li>
+        <li class="ok a"><span class="ic">☀️</span><span><b>Muito tempo ao ar livre:</b> óculos de sol com grau</span></li>
+      </ul>
+      <div class="store a"><b>Na loja:</b> “Olha no espelho: essa armação valoriza seu rosto. E com antirreflexo, quem conversa com você enxerga seus olhos, sem brilho na lente.”</div>
+    </div>
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Erros que perdem a venda</h3>
+      <ul class="list">
+        <li class="no a"><span class="ic">✕</span>Falar só de nomes técnicos, sem dizer o que muda</li>
+        <li class="no a"><span class="ic">✕</span>Oferecer a lente mais barata por medo do preço</li>
+        <li class="no a"><span class="ic">✕</span>Prometer resultado de saúde (“vai curar a dor de cabeça”)</li>
+        <li class="no a"><span class="ic">✕</span>Mostrar armações demais e o cliente não decidir</li>
+      </ul>
+      <div class="next a">➜ Avance quando: <b>o cliente gostou de uma armação e entendeu a lente indicada</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 4 A -->
+<section class="slide">
+  <div class="tag a"><div class="num">4</div><div class="kicker">Convite: exame de vista ou prova</div></div>
+  <div class="cols">
+    <div>
+      <h2 class="a">Óculos se escolhe<br><span class="gold">no rosto, não na foto</span></h2>
+      <div class="goal a" style="margin-top:22px">Trazer o cliente à ótica para fazer o exame, se precisar, e experimentar as armações.</div>
+      <div class="a" style="margin-top:22px"><span class="badge">📅 Sempre convide com dia e hora</span></div>
+    </div>
+    <div class="phone a">
+      <div class="bar"><div class="avatar">C</div><div><span>Carla (anúncio)</span><small>online</small></div></div>
+      <div class="chat">
+        <div class="msg out a">Como sua receita é antiga, o ideal é refazer o exame pra lente sair no grau certo.<span class="t">14:15</span></div>
+        <div class="msg out a">Aqui fazemos {{exame}}. <b>Fica melhor hoje às 17h ou amanhã às 10h?</b><span class="t">14:15</span></div>
+        <div class="msg in a">Amanhã às 10h<span class="t">14:18</span></div>
+        <div class="msg out a">Combinado! Vou deixar as 3 armações separadas pra você experimentar 😉<span class="t">14:18</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 4 B -->
+<section class="slide">
+  <div class="tag a"><div class="num">4</div><div class="kicker">Exame / prova · na prática</div></div>
+  <div class="cols">
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Não deixe o cliente esfriar</h3>
+      <ul class="list">
+        <li class="ok a"><span class="ic">✓</span><span><b>No dia, 2 h antes:</b> “Tudo certo pra hoje às 10h? Traz seus óculos atuais e a receita, se tiver.”</span></li>
+        <li class="ok a"><span class="ic">✓</span><span><b>Se não puder vir:</b> peça foto da receita e do rosto, mande fotos ou vídeo das armações e combine a retirada.</span></li>
+        <li class="q a"><span class="ic">?</span><span><b>Pergunte:</b> vem alguém com você pra ajudar a escolher?</span></li>
+      </ul>
+    </div>
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Erros que perdem a venda</h3>
+      <ul class="list">
+        <li class="no a"><span class="ic">✕</span>Convite vago: “passa aqui quando puder”</li>
+        <li class="no a"><span class="ic">✕</span>Não confirmar o horário do exame no dia</li>
+        <li class="no a"><span class="ic">✕</span>Cliente chegar e as armações não estarem separadas</li>
+      </ul>
+      <div class="next a">➜ Avance quando: <b>exame ou visita agendados, ou o cliente quer seguir pelo WhatsApp</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 5 A -->
+<section class="slide">
+  <div class="tag a"><div class="num">5</div><div class="kicker">Contorno de objeções</div></div>
+  <h2 class="a">Objeção não é “não”.<br><span class="gold">É um pedido de mais informação.</span></h2>
+  <p class="a" style="margin-top:14px">Responda com valor, não trocando a lente por uma mais simples. Use sempre esta fórmula:</p>
+  <div class="formula">
+    <div class="f pop"><div class="e">🤝</div><b>Concordar</b><span>“Entendo, faz sentido pensar nisso.”</span></div>
+    <div class="arrow pop">➜</div>
+    <div class="f pop"><div class="e">🔍</div><b>Perguntar</b><span>Descubra o motivo real por trás.</span></div>
+    <div class="arrow pop">➜</div>
+    <div class="f pop"><div class="e">💡</div><b>Responder</b><span>Com benefício, garantia ou condição.</span></div>
+    <div class="arrow pop">➜</div>
+    <div class="f pop"><div class="e">↩️</div><b>Devolver</b><span>Termine com uma pergunta.</span></div>
+  </div>
+</section>
+
+<!-- ETAPA 5 B: CARTÕES -->
+<section class="slide">
+  <div class="tag a"><div class="num">5</div><div class="kicker">As objeções mais comuns na ótica</div></div>
+  <div class="objs">
+    <div class="flip pop"><div class="in"><div class="fa"><div class="qq">“A lente está cara”</div><small>clique para ver</small></div><div class="fb"><em>Resposta</em>“É a lente que você vai usar o dia inteiro, todos os dias. Em {{parcelas}} fica R$ [valor] por mês. Quer ver a diferença com e sem antirreflexo aqui no balcão?”</div></div></div>
+    <div class="flip pop"><div class="in"><div class="fa"><div class="qq">“Vou ver no shopping”</div><small>clique para ver</small></div><div class="fb"><em>Resposta</em>“Faz bem comparar! Confira se é a mesma lente: antirreflexo, filtro, índice e garantia. Me manda o orçamento que eu comparo com você?”</div></div></div>
+    <div class="flip pop"><div class="in"><div class="fa"><div class="qq">“Na internet é mais barato”</div><small>clique para ver</small></div><div class="fb"><em>Resposta</em>“A diferença é a medida feita no seu rosto e o ajuste da armação. Lente mal centralizada cansa a vista. Quer fazer a medição aqui?”</div></div></div>
+    <div class="flip pop"><div class="in"><div class="fa"><div class="qq">“Só quero a armação”</div><small>clique para ver</small></div><div class="fb"><em>Resposta</em>“Claro! Onde vai fazer a lente? Fazendo aqui, garantimos montagem e ajuste na armação que você escolheu. E hoje temos [condição para óculos completo].”</div></div></div>
+    <div class="flip pop"><div class="in"><div class="fa"><div class="qq">“Vou pensar”</div><small>clique para ver</small></div><div class="fb"><em>Resposta</em>“Claro, é uma escolha importante. O que ficou em dúvida: a armação, a lente ou o valor? Me fala que eu te ajudo.”</div></div></div>
+    <div class="flip pop"><div class="in"><div class="fa"><div class="qq">“Meus óculos ainda servem”</div><small>clique para ver</small></div><div class="fb"><em>Resposta</em>“Que bom! Quando foi seu último exame? O grau muda com o tempo e às vezes a gente nem percebe. Que tal conferir?”</div></div></div>
+    <div class="flip pop"><div class="in"><div class="fa"><div class="qq">“Multifocal é difícil de acostumar”</div><small>clique para ver</small></div><div class="fb"><em>Resposta</em>“É normal levar alguns dias. A medição bem feita ajuda muito, e a gente acompanha sua adaptação com [política de adaptação].”</div></div></div>
+    <div class="flip pop"><div class="in"><div class="fa"><div class="qq">“Demora pra ficar pronto?”</div><small>clique para ver</small></div><div class="fb"><em>Resposta</em>“Lentes simples ficam prontas em {{prazo}}. As especiais levam [Y dias]. Fechando hoje, te entrego [dia].”</div></div></div>
+  </div>
+  <p class="hint a">👆 Clique em cada cartão para revelar a resposta · Erro fatal: trocar a lente indicada na primeira objeção</p>
+</section>
+
+<!-- ETAPA 6 A -->
+<section class="slide">
+  <div class="tag a"><div class="num">6</div><div class="kicker">Fechamento</div></div>
+  <div class="cols">
+    <div>
+      <h2 class="a">Não espere o “quero”.<br><span class="gold">Peça a venda.</span></h2>
+      <div class="goal a" style="margin-top:22px">Confirmar armação, lente e prazo, facilitar o pagamento e <b class="gold">tirar as medidas</b> antes de o cliente ir embora.</div>
+      <div class="cols a" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:22px">
+        <div class="card" style="padding:14px 16px"><p style="font-size:15px" class="muted">❌ Evite</p><p style="font-size:17px;margin-top:6px">“Vai querer?”</p></div>
+        <div class="card" style="padding:14px 16px;border-color:rgba(212,168,75,.5)"><p style="font-size:15px" class="gold">✔ Pergunte</p><p style="font-size:17px;margin-top:6px">“Pix ou cartão?”</p></div>
+      </div>
+    </div>
+    <div class="phone a">
+      <div class="bar"><div class="avatar">C</div><div><span>Carla (anúncio)</span><small>online</small></div></div>
+      <div class="chat">
+        <div class="msg out a">Então fica a armação [modelo] com a lente antirreflexo e {{filtro}}, pronta em {{prazo}}. <b>Pix ou cartão em {{parcelas}}?</b><span class="t">10:32</span></div>
+        <div class="msg in a">Cartão!<span class="t">10:33</span></div>
+        <div class="msg out a">Perfeito! Me confirma nome completo e CPF pra eu registrar o pedido 😊<span class="t">10:33</span></div>
+        <div class="msg out a">Pagamento confirmado! 🎉 Te aviso assim que seus óculos chegarem pra fazer o ajuste.<span class="t">10:41</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 6 B -->
+<section class="slide">
+  <div class="tag a"><div class="num">6</div><div class="kicker">Fechamento · na prática</div></div>
+  <div class="cols">
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Perguntas-chave</h3>
+      <ul class="list">
+        <li class="q a"><span class="ic">?</span>Pix ou cartão? Em quantas vezes?</li>
+        <li class="q a"><span class="ic">?</span>Quer aproveitar e levar óculos de sol com grau ou um segundo par?</li>
+        <li class="q a"><span class="ic">?</span>Qual o melhor dia pra você vir buscar?</li>
+      </ul>
+      <div class="store a"><b>Na loja:</b> “Ficou lindo em você! Vamos fechar? Prefere cartão ou Pix? Vou tirar as medidas da lente agora, leva dois minutinhos.”</div>
+    </div>
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Erros que perdem a venda</h3>
+      <ul class="list">
+        <li class="no a"><span class="ic">✕</span>Perguntar “vai querer?” em vez da forma de pagamento</li>
+        <li class="no a"><span class="ic">✕</span>Esquecer de tirar as medidas do rosto</li>
+        <li class="no a"><span class="ic">✕</span>Não informar o prazo das lentes</li>
+        <li class="no a"><span class="ic">✕</span>Mostrar mais armações depois da escolha</li>
+      </ul>
+      <div class="next a">➜ Concluído quando: <b>pagamento confirmado, medidas tiradas e retirada combinada</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 7 A -->
+<section class="slide">
+  <div class="tag a"><div class="num">7</div><div class="kicker">Pós-venda, retorno e indicação</div></div>
+  <div class="cols">
+    <div>
+      <h2 class="a">Ótica vive de<br><span class="gold">cliente que volta</span></h2>
+      <div class="goal a" style="margin-top:22px">Garantir a adaptação, pedir avaliação e indicação, e trazer o cliente de volta no próximo exame.</div>
+      <div class="a" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><span class="badge">👓 Retirada + ajuste</span><span class="badge">⭐ 7 dias</span><span class="badge">📅 12 meses</span></div>
+    </div>
+    <div class="phone a">
+      <div class="bar"><div class="avatar">C</div><div><span>Carla (cliente)</span><small>online</small></div></div>
+      <div class="chat">
+        <div class="msg out a">Carla, já faz uma semana com os óculos novos! Como está a adaptação? Está enxergando bem de perto e de longe?<span class="t">09:12</span></div>
+        <div class="msg in a">Perfeito! A vista não cansa mais no fim do dia 😍<span class="t">09:40</span></div>
+        <div class="msg out a">Que bom! Se puder deixar uma avaliação no Google, ajuda muito: [link] ⭐<span class="t">09:41</span></div>
+        <div class="msg out a">E se alguém da família precisar de óculos, me indica que eu atendo com o mesmo cuidado 😊<span class="t">09:41</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 7 B -->
+<section class="slide">
+  <div class="tag a"><div class="num">7</div><div class="kicker">Pós-venda · na prática</div></div>
+  <div class="cols">
+    <div class="card a">
+      <h3 style="margin-bottom:14px">A régua de contato</h3>
+      <ul class="list">
+        <li class="ok a"><span class="ic">1</span><span><b>Óculos pronto:</b> aviso e ajuste no rosto na retirada</span></li>
+        <li class="ok a"><span class="ic">2</span><span><b>7 dias depois:</b> como está a adaptação + avaliação e indicação</span></li>
+        <li class="ok a"><span class="ic">3</span><span><b>Cerca de 12 meses:</b> lembrete para conferir o grau</span></li>
+      </ul>
+      <div class="store a"><b>Na retirada:</b> “Olha pra longe… agora lê essa frase de perto. Está confortável? Qualquer coisa nesses primeiros dias, me chama no WhatsApp.”</div>
+    </div>
+    <div class="card a">
+      <h3 style="margin-bottom:14px">Erros que perdem vendas futuras</h3>
+      <ul class="list">
+        <li class="no a"><span class="ic">✕</span>Entregar os óculos sem ajustar no rosto</li>
+        <li class="no a"><span class="ic">✕</span>Não acompanhar a adaptação (principalmente multifocal)</li>
+        <li class="no a"><span class="ic">✕</span>Nunca pedir avaliação, indicação nem lembrar do exame</li>
+      </ul>
+      <div class="next a">➜ Concluído quando: <b>cliente adaptado, avaliação pedida e lembrete do exame marcado</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLLOW-UP -->
+<section class="slide">
+  <div class="kicker a">E quando o cliente some?</div>
+  <h2 class="a" style="margin-top:14px">Follow-up em <span class="gold">3 tempos</span></h2>
+  <div class="fu">
+    <div class="card a"><h3><span class="pill">1 dia</span> Ajudar</h3><div class="msg out">Oi, Carla! Ficou alguma dúvida sobre as armações ou a lente? Separei mais duas opções que combinam com seu rosto, quer ver?</div></div>
+    <div class="card a"><h3><span class="pill">3 dias</span> Provar</h3><div class="msg out">Carla, lembrei de você! [Depoimento real de um cliente]. A condição de {{oferta}} vai até [data]. Ainda faz sentido pra você?</div></div>
+    <div class="card a"><h3><span class="pill">7 dias</span> Encerrar</h3><div class="msg out">Não quero te incomodar, essa é minha última mensagem sobre os óculos 😊 Se ainda estiver precisando, é só responder aqui!</div></div>
+  </div>
+  <p class="a muted" style="margin-top:24px;font-size:18px">🚫 Nunca mande só “oi, sumiu?” · ✅ Cada mensagem traz algo novo e termina com uma pergunta · 🏷️ Marque quem está em follow-up</p>
+</section>
+
+<!-- CHECKLIST -->
+<section class="slide">
+  <div class="kicker a">Use todos os dias</div>
+  <h2 class="a" style="margin-top:10px">Checklist do vendedor</h2>
+  <div class="check">
+    <div class="card a"><h4>1 · Abordagem</h4>
+      <label><input type="checkbox"><span>Respondi em até 5 min, com nome e pergunta</span></label>
+      <label><input type="checkbox"><span>Perguntei se tem receita</span></label></div>
+    <div class="card a"><h4>2 · Descoberta da necessidade</h4>
+      <label><input type="checkbox"><span>Sei o grau ou que precisa de exame</span></label>
+      <label><input type="checkbox"><span>Sei telas, direção e leitura de perto</span></label>
+      <label><input type="checkbox"><span>Pedi foto da receita e do rosto</span></label></div>
+    <div class="card a"><h4>3 · Apresentação</h4>
+      <label><input type="checkbox"><span>Indiquei a lente pelo uso</span></label>
+      <label><input type="checkbox"><span>Mostrei no máximo 3 armações</span></label></div>
+    <div class="card a"><h4>4 · Exame / prova</h4>
+      <label><input type="checkbox"><span>Agendei com dia e hora</span></label>
+      <label><input type="checkbox"><span>Confirmei e separei as armações</span></label></div>
+    <div class="card a"><h4>5 · Objeções</h4>
+      <label><input type="checkbox"><span>Perguntei o motivo real</span></label>
+      <label><input type="checkbox"><span>Não troquei a lente indicada</span></label></div>
+    <div class="card a"><h4>6 · Fechamento</h4>
+      <label><input type="checkbox"><span>Perguntei “Pix ou cartão?”</span></label>
+      <label><input type="checkbox"><span>Tirei medidas e informei o prazo</span></label></div>
+    <div class="card a"><h4>7 · Pós-venda</h4>
+      <label><input type="checkbox"><span>Ajustei os óculos na retirada</span></label>
+      <label><input type="checkbox"><span>7 dias: avaliação e indicação</span></label>
+      <label><input type="checkbox"><span>Lembrete do exame anual</span></label></div>
+    <div class="card a"><h4>Follow-up</h4>
+      <label><input type="checkbox"><span>Quem sumiu recebeu 1, 3 e 7 dias</span></label>
+      <label><input type="checkbox"><span>Cliente marcado na etiqueta</span></label></div>
+  </div>
+  <div class="score a">Itens marcados: <b id="score">0</b> de <span id="total">0</span></div>
+</section>
+
+<!-- ENCERRAMENTO -->
+<section class="slide">
+  <div class="cover" style="gap:0">
+    <div class="kicker a">Para levar para o atendimento</div>
+    <div class="big a" style="margin-top:16px">Venda <span class="gold">visão e autoestima</span>,<br>não só armação.</div>
+    <div class="rules">
+      <div class="card pop"><div class="e">⚡</div><b>Rapidez</b><span>Resposta em até 5 minutos</span></div>
+      <div class="card pop"><div class="e">❓</div><b>Perguntas</b><span>Rotina antes da armação</span></div>
+      <div class="card pop"><div class="e">👓</div><b>Experiência</b><span>Exame e prova na ótica</span></div>
+      <div class="card pop"><div class="e">🔁</div><b>Retorno</b><span>Cliente volta no próximo exame</span></div>
+    </div>
+    <div class="dce a" style="margin-top:30px"><span class="dce-tag">Método<b>DCE</b></span><span class="dce-sep"></span><span class="dce-i"><i>D</i>Demanda</span><span class="dce-i"><i>C</i>Conversão</span><span class="dce-i"><i>E</i>Expansão</span></div>
+  </div>
+  <div class="brand">LTV <b>COMPANY</b> · Dúvidas?</div>
+</section>
+
+</div></div>
+
+<div id="progress"></div>
+<div id="hud">
+  <button id="prev" title="Anterior (←)">←</button>
+  <div id="counter">1 / 1</div>
+  <button id="next" title="Próximo (→)">→</button>
+  <button id="full" title="Tela cheia (F)">⛶</button>
+</div>
+<div id="help">← → navegar · F tela cheia · Home/End início/fim</div>
+
+<script>
+/* =========================================================
+   CONFIG: troque os dados da loja aqui e salve o arquivo
+   ========================================================= */
+const CONFIG = {
+  loja: "[Nome da Ótica]",
+  cidade: "[Cidade]",
+  vendedor: "[Seu nome]",
+  oferta: "óculos completo (armação + lentes com antirreflexo)",
+  preco: "R$ [valor]",
+  parcelas: "10x sem juros",
+  filtro: "filtro de luz azul",
+  exame: "[exame de vista com optometrista / oftalmologista parceiro]",
+  prazo: "[X dias]"
+};
+
+/* substitui {{campo}} pelos dados do CONFIG */
+(function fill(){
+  const walker = document.createTreeWalker(document.getElementById('stage'), NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) if (walker.currentNode.nodeValue.includes('{{')) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const frag = document.createDocumentFragment();
+    n.nodeValue.split(/(\{\{\w+\}\})/).forEach(part => {
+      const m = part.match(/^\{\{(\w+)\}\}$/);
+      if (m) { const s = document.createElement('span'); s.className = 'var'; s.textContent = CONFIG[m[1]] ?? part; frag.appendChild(s); }
+      else if (part) frag.appendChild(document.createTextNode(part));
+    });
+    n.parentNode.replaceChild(frag, n);
+  });
+})();
+
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+
+/* atraso escalonado das animações */
+slides.forEach(s => s.querySelectorAll('.a, .pop').forEach((el, i) => el.style.setProperty('--i', i)));
+
+/* escala o palco 1280x720 para caber em qualquer tela */
+const stage = document.getElementById('stage');
+function fit(){ const k = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `scale(${k})`; }
+addEventListener('resize', fit); fit();
+
+function show(i){
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => {
+    const on = j === cur;
+    if (on && !s.classList.contains('active')) { s.classList.remove('active'); void s.offsetWidth; }
+    s.classList.toggle('active', on);
+  });
+  document.getElementById('progress').style.width = ((cur + 1) / slides.length * 100) + '%';
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+  history.replaceState(null, '', '#' + (cur + 1));
+}
+const next = () => show(cur + 1), prev = () => show(cur - 1);
+
+document.getElementById('next').onclick = next;
+document.getElementById('prev').onclick = prev;
+document.getElementById('full').onclick = toggleFull;
+function toggleFull(){
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+document.addEventListener('fullscreenchange', () => document.body.classList.toggle('fs', !!document.fullscreenElement));
+
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key.toLowerCase() === 'f') toggleFull();
+});
+
+/* deslizar no celular/tablet */
+let tx = null;
+addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+  tx = null;
+});
+
+/* cartões de objeção */
+document.querySelectorAll('.flip').forEach(f => f.addEventListener('click', () => f.classList.toggle('open')));
+
+/* checklist com contador */
+const boxes = document.querySelectorAll('.check input');
+document.getElementById('total').textContent = boxes.length;
+boxes.forEach(b => b.addEventListener('change', () => {
+  document.getElementById('score').textContent = [...boxes].filter(x => x.checked).length;
+}));
+
+show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
